@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kabii Brand | Kabii Closet</title>
+
+    <link rel="stylesheet" href="static/style/main.css">
+</head>
+<body>
+
+   <nav class="navbar">
+        <div class="container">
+            <div class="logo">Kabii Brand</div>
+
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="picnics.html">Picnics & Decor</a></li>
+                <li><a href="closet.html" class="active">Kabii Closet</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+<div class="page-header">
+    <h1>Kabii Closet</h1>
+    <p>Fashion that speaks luxury, style & confidence. Delivery available.</p>
+</div>
+
+<section>
+    <h2 class="section-title">New Arrivals</h2>
+
+    <div class="products">
+
+        <div class="card">
+            <img src="static/style/images/closet/dress1.jpeg" 
+                 alt="Elegant Dress Thumbnail" 
+                 class="card-img" 
+                 onclick="openModal('elegantModal')">
+            <h3>Elegant Dress</h3>
+            <p>Perfect for dinner nights, dates & events.</p>
+        </div>
+
+        <div class="card">
+            <img src="static\style\images\closet\jeans.jpeg" 
+                 alt="Trendy Top & Jeans Thumbnail" 
+                 class="card-img" 
+                 onclick="openModal('trendyModal')">
+            <h3>Trendy Top & Jeans</h3>
+            <p>Chic and comfortable everyday wear.</p>
+        </div>
+
+        <div class="card">
+            <img src="static\style\images\closet\custom.jpeg" 
+                 alt="Custom Designs Thumbnail" 
+                 class="card-img" 
+                 onclick="openModal('customModal')">
+            <h3>Custom Designs</h3>
+            <p>Order personalized outfits styled your way.</p>
+        </div>
+
+    </div>
+
+    <div class="center-btn">
+        <a href="contact.html" class="btn-purple">Order or Inquire</a>
+    </div>
+</section>
+
+    <footer class="footer">
+        <p>&copy; 2025 Kabii Brand</p>
+        <p>Crafted with ♥ for creativity, luxury & convenience.</p>
+    </footer>
+
+    <div id="elegantModal" class="modal" onclick="closeModal('elegantModal')">
+        <span class="close" onclick="closeModal('elegantModal')">&times;</span>
+        
+        <div class="slideshow-container">
+            <div class="mySlides elegantSlides">
+                <img class="modal-content" src="static/style/images/closet/dress1.jpeg" alt="Elegant Dress Full View 1">
+            </div>
+            <div class="mySlides elegantSlides">
+                <img class="modal-content" src="static\style\images\closet\dress2.jpeg" alt="Elegant Dress Full View 2">
+            </div>
+
+            <a class="prev" onclick="plusSlides(-1, 'elegantModal')">&#10094;</a>
+            <a class="next" onclick="plusSlides(1, 'elegantModal')">&#10095;</a>
+        </div>
+    </div>
+
+    <div id="trendyModal" class="modal" onclick="closeModal('trendyModal')">
+        <span class="close" onclick="closeModal('trendyModal')">&times;</span>
+        <div class="slideshow-container">
+            <div class="mySlides trendySlides">
+                <img class="modal-content" src="static\style\images\closet\jeans.jpeg" alt="Trendy Top & Jeans Full View 1">
+            </div>
+             <a class="prev" onclick="plusSlides(-1, 'trendyModal')">&#10094;</a>
+            <a class="next" onclick="plusSlides(1, 'trendyModal')">&#10095;</a>
+        </div>
+    </div>
+
+    <div id="customModal" class="modal" onclick="closeModal('customModal')">
+        <span class="close" onclick="closeModal('customModal')">&times;</span>
+        <div class="slideshow-container">
+            <div class="mySlides customSlides">
+                <img class="modal-content" src="static\style\images\closet\custom.jpeg" alt="Custom Designs Full View 1">
+            </div>
+            <a class="prev" onclick="plusSlides(-1, 'customModal')">&#10094;</a>
+            <a class="next" onclick="plusSlides(1, 'customModal')">&#10095;</a>
+        </div>
+    </div>
+    
+    <script>
+        // Store the current slide index for each package
+        let slideIndex = {
+            'elegantModal': 1,
+            'trendyModal': 1,
+            'customModal': 1
+        };
+
+        // Function to open the modal
+        function openModal(modalId) {
+            event.stopPropagation(); 
+            document.getElementById(modalId).style.display = "block";
+            // Show the first slide when the modal opens
+            showSlides(1, modalId); 
+        }
+
+        // Function to close the modal
+        function closeModal(modalId) {
+            // Only close if the background (the modal itself) is clicked, or the close button
+            if (event.target.id === modalId || event.target.className === 'close') {
+                document.getElementById(modalId).style.display = "none";
+            }
+        }
+
+        // Function to navigate slides
+        function plusSlides(n, modalId) {
+            showSlides(slideIndex[modalId] += n, modalId);
+        }
+
+        // Main function to display the correct slide
+        function showSlides(n, modalId) {
+            let i;
+            let slides = document.getElementById(modalId).getElementsByClassName("mySlides"); 
+            
+            if (slides.length === 0) return;
+
+            if (n > slides.length) {slideIndex[modalId] = 1}    
+            if (n < 1) {slideIndex[modalId] = slides.length}
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            
+            slides[slideIndex[modalId]-1].style.display = "block";  
+        }
+    </script>
+
+</body>
+</html>

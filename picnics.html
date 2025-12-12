@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kabii Brand | Picnics & Decor</title>
+
+    <link rel="stylesheet" href="static/style/main.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">Kabii Brand</div>
+            <ul>
+                <li><a href="home.html" >Home</a></li>
+                <li><a href="picnics.html" class="active">Picnics & Decor</a></li>
+                <li><a href="closet.html">Kabii Closet</a></li>
+                <li><a href="about.html" >About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+<div class="page-header">
+    <h1>Picnics & Decor</h1>
+    <p>Choose your theme, colors, food menu & extras — Kabii handles everything.</p>
+</div>
+
+<section>
+    <h2 class="section-title">Popular Packages</h2>
+
+    <div class="packages">
+
+        <div class="card">
+            <img src="static/style/images/picnics/WhatsApp Image 2025-12-12 at 20.36.41.jpeg" 
+                 alt="Birthday Picnic Thumbnail" 
+                 class="card-img" 
+                 onclick="openModal('birthdayModal')">
+            <h3>Birthday Picnic</h3>
+            <p>Includes balloons, themed decor & custom food menu.</p>
+        </div>
+
+        <div class="card">
+             <img src="static/style/images/picnics/WhatsApp Image 2025-12-12 at 20.36.44.jpeg" 
+                  alt="Graduation Picnic Thumbnail" 
+                  class="card-img" 
+                  onclick="openModal('gradModal')">
+            <h3>Graduation Picnic</h3>
+            <p>Celebrate your milestone with premium setups & photography.</p>
+        </div>
+
+        <div class="card">
+            <img src="static/style/images/picnics/romantica.jpeg" 
+                 alt="Romantic Setup Thumbnail" 
+                 class="card-img" 
+                 onclick="openModal('romanticModal')">
+            <h3>Romantic Setup</h3>
+            <p>Perfect for anniversaries, dates & proposals.</p>
+        </div>
+
+    </div>
+
+    <div class="center-btn">
+        <a href="contact.html" class="btn">Book a Custom Event</a>
+    </div>
+
+</section>
+
+    <div id="birthdayModal" class="modal" onclick="closeModal('birthdayModal')">
+        <span class="close" onclick="closeModal('birthdayModal')">&times;</span>
+        
+        <div class="slideshow-container">
+            <div class="mySlides birthdaySlides">
+                <img class="modal-content" src="static/style/images/picnics/WhatsApp Image 2025-12-12 at 20.36.41.jpeg" alt="Birthday Picnic 1">
+            </div>
+            <div class="mySlides birthdaySlides">
+                <img class="modal-content" src="static/style/images/picnics/WhatsApp Image 2025-12-12 at 20.36.39.jpeg" alt="Birthday Picnic 2">
+            </div>
+            
+            <a class="prev" onclick="plusSlides(-1, 'birthdayModal', 'birthdaySlides')">&#10094;</a>
+            <a class="next" onclick="plusSlides(1, 'birthdayModal', 'birthdaySlides')">&#10095;</a>
+        </div>
+    </div>
+
+    <div id="gradModal" class="modal" onclick="closeModal('gradModal')">
+        <span class="close" onclick="closeModal('gradModal')">&times;</span>
+        <div class="slideshow-container">
+            <div class="mySlides gradSlides">
+                <img class="modal-content" src="static/style/images/picnics/WhatsApp Image 2025-12-12 at 20.36.44.jpeg" alt="Graduation Picnic 1">
+            </div>
+             <a class="prev" onclick="plusSlides(-1, 'gradModal', 'gradSlides')">&#10094;</a>
+            <a class="next" onclick="plusSlides(1, 'gradModal', 'gradSlides')">&#10095;</a>
+        </div>
+    </div>
+
+    <div id="romanticModal" class="modal" onclick="closeModal('romanticModal')">
+        <span class="close" onclick="closeModal('romanticModal')">&times;</span>
+        <div class="slideshow-container">
+            <div class="mySlides romanticSlides">
+                <img class="modal-content" src="static/style/images/picnics/romantica.jpeg" alt="Romantic Setup 1">
+            </div>
+             <div class="mySlides romanticSlides">
+                <img class="modal-content" src="static/style/images/picnics/romantic.jpeg" alt="Romantic Setup 2">
+            </div>
+            <a class="prev" onclick="plusSlides(-1, 'romanticModal', 'romanticSlides')">&#10094;</a>
+            <a class="next" onclick="plusSlides(1, 'romanticModal', 'romanticSlides')">&#10095;</a>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>&copy; 2025 Kabii Brand</p>
+        <p>Crafted with ♥ for creativity, luxury & convenience.</p>
+    </footer>
+    
+    <script>
+        // Store the current slide index for each package
+        let slideIndex = {
+            'birthdayModal': 1,
+            'gradModal': 1,
+            'romanticModal': 1
+        };
+
+        // Function to open the modal
+        function openModal(modalId) {
+            event.stopPropagation(); 
+            document.getElementById(modalId).style.display = "block";
+            // Show the first slide when the modal opens
+            showSlides(1, modalId); 
+        }
+
+        // Function to close the modal
+        function closeModal(modalId) {
+            // Only close if the background (the modal itself) is clicked, not content inside
+            if (event.target.id === modalId || event.target.className === 'close') {
+                document.getElementById(modalId).style.display = "none";
+            }
+        }
+
+        // Function to navigate slides
+        function plusSlides(n, modalId) {
+            // The slide class name is not needed here; we rely on the modalId
+            showSlides(slideIndex[modalId] += n, modalId);
+        }
+
+        // Main function to display the correct slide
+        function showSlides(n, modalId) {
+            let i;
+            // Get all slide elements for the current package
+            let slides = document.getElementById(modalId).getElementsByClassName("mySlides"); 
+            
+            if (slides.length === 0) return;
+
+            // Handle wrap-around from last to first (looping)
+            if (n > slides.length) {slideIndex[modalId] = 1}    
+            if (n < 1) {slideIndex[modalId] = slides.length}
+            
+            // Hide all slides first
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            
+            // Display the currently selected slide
+            slides[slideIndex[modalId]-1].style.display = "block";  
+        }
+    </script>
+
+</body>
+</html>
